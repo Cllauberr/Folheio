@@ -1,0 +1,71 @@
+<h1 class="h3 mb-3">Livros</h1>
+
+<div class="row g-3 mb-3">
+  <div class="col-md-6">
+    <label class="form-label" for="genre">Gênero</label>
+    <select
+      #genreSelect
+      id="genre"
+      class="form-select"
+      [value]="genre() ?? ''"
+      (change)="filterByGenre(genreSelect.value)"
+    >
+      <option value="">Todos</option>
+      @for (option of genres; track option.value) {
+        <option [value]="option.value" [selected]="option.value === genre()">
+          {{ option.label }}
+        </option>
+      }
+    </select>
+  </div>
+
+  <form class="col-md-6" role="search" [formRoot]="idForm">
+    <label class="form-label" for="book-id">Buscar por ID</label>
+    <div class="input-group">
+      <input
+        id="book-id"
+        class="form-control"
+        inputmode="numeric"
+        aria-describedby="book-id-errors"
+        [formField]="idForm.id"
+      />
+      <button type="submit" class="btn btn-outline-secondary">Pesquisar</button>
+    </div>
+    <app-field-errors id="book-id-errors" [field]="idForm.id" />
+  </form>
+</div>
+
+@if (books.hasValue() && books.value().length) {
+  <div class="table-responsive">
+    <table class="table table-hover align-middle">
+      <thead>
+        <tr>
+          <th scope="col">ID</th>
+          <th scope="col">Nome</th>
+          <th scope="col">Gênero</th>
+          <th scope="col">Categoria</th>
+          <th scope="col" class="text-end">Quantidade</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (book of books.value(); track book.id) {
+          <tr>
+            <td>{{ book.id }}</td>
+            <td>
+              <a [routerLink]="['/books', book.id]">{{ book.name }}</a>
+            </td>
+            <td>{{ book.unitOfBook }}</td>
+            <td>{{ book.category.name }}</td>
+            <td class="text-end">{{ book.quantityInPackage }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+} @else if (books.isLoading()) {
+  <app-loading />
+} @else if (books.error()) {
+  <app-error-alert [error]="books.error()" (retry)="books.reload()" />
+} @else {
+  <p class="text-body-secondary">Nenhum livro encontrado.</p>
+}

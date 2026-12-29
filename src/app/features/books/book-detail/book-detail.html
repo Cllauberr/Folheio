@@ -1,0 +1,25 @@
+<h1 class="h3 mb-3">Detalhes do livro</h1>
+
+@if (book.hasValue()) {
+  @let details = book.value();
+  <dl class="row">
+    <dt class="col-sm-3">ID</dt>
+    <dd class="col-sm-9">{{ details.id }}</dd>
+    <dt class="col-sm-3">Nome</dt>
+    <dd class="col-sm-9">{{ details.name }}</dd>
+    <dt class="col-sm-3">Gênero</dt>
+    <dd class="col-sm-9">{{ details.unitOfBook }}</dd>
+    <dt class="col-sm-3">Categoria</dt>
+    <dd class="col-sm-9">{{ details.category.name }}</dd>
+    <dt class="col-sm-3">Quantidade</dt>
+    <dd class="col-sm-9">{{ details.quantityInPackage }}</dd>
+  </dl>
+} @else if (book.isLoading()) {
+  <app-loading />
+} @else if (notFound()) {
+  <p>Nenhum livro existe com o ID {{ id() }}.</p>
+} @else {
+  <app-error-alert [error]="book.error()" (retry)="book.reload()" />
+}
+
+<a routerLink="/books">Voltar para livros</a>

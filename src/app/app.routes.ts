@@ -21,6 +21,10 @@ export const routes: Routes = [
           import('./features/categories/categories.routes').then((m) => m.categoriesRoutes),
       },
       {
+        path: 'books',
+        loadChildren: () => import('./features/books/books.routes').then((m) => m.booksRoutes),
+      },
+      {
         path: '**',
         title: 'Página não encontrada',
         loadComponent: () => import('@core/layout/not-found').then((m) => m.NotFound),
