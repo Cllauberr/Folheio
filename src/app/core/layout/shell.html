@@ -1,0 +1,29 @@
+<header class="navbar navbar-expand bg-dark" data-bs-theme="dark">
+  <div class="container flex-wrap">
+    <a class="navbar-brand" routerLink="/">Catálogo de Livros</a>
+    <nav class="navbar-nav me-auto" aria-label="Principal">
+      <a
+        class="nav-link"
+        routerLink="/categories"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+      >
+        Categorias
+      </a>
+      <a
+        class="nav-link"
+        routerLink="/books"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+      >
+        Livros
+      </a>
+    </nav>
+    <span class="navbar-text me-3">{{ userLogin() }}</span>
+    <button type="button" class="btn btn-outline-light btn-sm" (click)="logout()">Sair</button>
+  </div>
+</header>
+
+<main class="container py-4">
+  <router-outlet />
+</main>
