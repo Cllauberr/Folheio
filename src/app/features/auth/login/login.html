@@ -1,0 +1,42 @@
+<main class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-sm-10 col-md-6 col-lg-4">
+      <h1 class="h3 mb-4 text-center">Catálogo de Livros</h1>
+
+      <form class="card card-body" [formRoot]="loginForm">
+        @if (errorMessage()) {
+          <div class="alert alert-danger" role="alert">{{ errorMessage() }}</div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label" for="login">Login</label>
+          <input
+            id="login"
+            class="form-control"
+            autocomplete="username"
+            aria-describedby="login-errors"
+            [formField]="loginForm.login"
+          />
+          <app-field-errors id="login-errors" [field]="loginForm.login" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="password">Senha</label>
+          <input
+            id="password"
+            type="password"
+            class="form-control"
+            autocomplete="current-password"
+            aria-describedby="password-errors"
+            [formField]="loginForm.password"
+          />
+          <app-field-errors id="password-errors" [field]="loginForm.password" />
+        </div>
+
+        <button type="submit" class="btn btn-primary" [disabled]="loginForm().submitting()">
+          {{ loginForm().submitting() ? 'Entrando...' : 'Entrar' }}
+        </button>
+      </form>
+    </div>
+  </div>
+</main>
