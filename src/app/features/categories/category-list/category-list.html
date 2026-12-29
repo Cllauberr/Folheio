@@ -1,0 +1,100 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Categorias</h1>
+  <a class="btn btn-primary" routerLink="/categories/new">Nova categoria</a>
+</div>
+
+<form class="mb-3" role="search" [formRoot]="searchForm">
+  <div class="input-group">
+    <select
+      class="form-select flex-grow-0 w-auto"
+      aria-label="Buscar por"
+      [formField]="searchForm.by"
+    >
+      <option value="name">Nome</option>
+      <option value="id">ID</option>
+    </select>
+    <input
+      class="form-control"
+      placeholder="Buscar categoria..."
+      aria-label="Termo da busca"
+      aria-describedby="search-errors"
+      [formField]="searchForm.term"
+    />
+    <button type="submit" class="btn btn-outline-secondary">Pesquisar</button>
+  </div>
+  <app-field-errors id="search-errors" [field]="searchForm.term" />
+  @if (hasFilter()) {
+    <a class="d-inline-block mt-2" routerLink="/categories">Limpar busca</a>
+  }
+</form>
+
+<div role="status">
+  @if (statusMessage()) {
+    <div class="alert alert-success">{{ statusMessage() }}</div>
+  }
+</div>
+
+@if (categories.hasValue() && categories.value().length) {
+  <div class="table-responsive">
+    <table class="table table-hover align-middle">
+      <thead>
+        <tr>
+          <th scope="col">ID</th>
+          <th scope="col">Nome</th>
+          <th scope="col" class="text-end">Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (category of categories.value(); track category.id) {
+          <tr>
+            <td>{{ category.id }}</td>
+            <td>{{ category.name }}</td>
+            <td class="text-end text-nowrap">
+              <a
+                class="btn btn-outline-primary btn-sm me-2"
+                [routerLink]="['/categories', category.id, 'edit']"
+                [attr.aria-label]="'Editar ' + category.name"
+              >
+                Editar
+              </a>
+              <button
+                type="button"
+                class="btn btn-outline-danger btn-sm"
+                [attr.aria-label]="'Excluir ' + category.name"
+                (click)="askToDelete(category)"
+              >
+                Excluir
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+} @else if (categories.isLoading()) {
+  <app-loading />
+} @else if (categories.error() && !notFound()) {
+  <app-error-alert [error]="categories.error()" (retry)="categories.reload()" />
+} @else {
+  <p class="text-body-secondary">Nenhuma categoria encontrada.</p>
+}
+
+@if (categoryToDelete(); as category) {
+  <app-confirm-dialog
+    heading="Excluir categoria"
+    confirmLabel="Excluir"
+    [busy]="deleting()"
+    (confirmed)="delete(category)"
+    (closed)="categoryToDelete.set(undefined)"
+  >
+    <p>
+      Deseja excluir a categoria <strong>{{ category.name }}</strong>?
+    </p>
+    <p class="mb-0">
+      Todos os livros dessa categoria também serão excluídos. Essa ação não pode ser desfeita.
+    </p>
+    @if (deleteError()) {
+      <div class="alert alert-danger mt-3 mb-0" role="alert">{{ deleteError() }}</div>
+    }
+  </app-confirm-dialog>
+}

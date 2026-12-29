@@ -14,6 +14,12 @@ export const routes: Routes = [
     component: Shell,
     canActivate: [authGuard],
     children: [
+      { path: '', pathMatch: 'full', redirectTo: 'categories' },
+      {
+        path: 'categories',
+        loadChildren: () =>
+          import('./features/categories/categories.routes').then((m) => m.categoriesRoutes),
+      },
       {
         path: '**',
         title: 'Página não encontrada',
