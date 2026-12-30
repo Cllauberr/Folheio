@@ -11,6 +11,8 @@ praticar os recursos do Angular 22:
 - interceptors HTTP para autenticação e simulação da API
 - testes com Vitest
 
+Minhas anotações sobre cada um estão em [docs/angular.md](docs/angular.md).
+
 Funciona com a [ApiRest-BookCatalog](https://github.com/Cllauberr/ApiRest-BookCatalog) ou
 sem backend, com uma API simulada no navegador.
 
