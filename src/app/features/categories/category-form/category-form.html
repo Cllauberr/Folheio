@@ -4,7 +4,7 @@
   <app-loading />
 } @else if (category.error()) {
   <app-error-alert [error]="category.error()" (retry)="category.reload()" />
-  <a routerLink="/categories">Voltar para categorias</a>
+  <a [routerLink]="links.categories">Voltar para categorias</a>
 } @else {
   <form [formRoot]="categoryForm">
     @if (errorMessage()) {
@@ -27,6 +27,6 @@
     <button type="submit" class="btn btn-primary me-2" [disabled]="categoryForm().submitting()">
       {{ categoryForm().submitting() ? 'Salvando...' : 'Salvar' }}
     </button>
-    <a class="btn btn-outline-secondary" routerLink="/categories">Cancelar</a>
+    <a class="btn btn-outline-secondary" [routerLink]="links.categories">Cancelar</a>
   </form>
 }

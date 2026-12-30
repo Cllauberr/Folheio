@@ -3,6 +3,7 @@ import { form, FormField, FormRoot, validate } from '@angular/forms/signals';
 import { Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { getApiErrorMessage, isNotFound } from '@core/api/api-error';
+import { LINKS } from '@core/routing/app-paths';
 import { parseId } from '@core/routing/parse-id';
 import { ConfirmDialog } from '@shared/ui/confirm-dialog';
 import { ErrorAlert } from '@shared/ui/error-alert';
@@ -28,6 +29,7 @@ export class CategoryList {
   readonly name = input<string>();
   readonly id = input<number | undefined, string | undefined>(undefined, { transform: parseId });
 
+  protected readonly links = LINKS;
   protected readonly categories = this.api.listResource(() => ({
     id: this.id(),
     name: this.name(),
@@ -82,7 +84,7 @@ export class CategoryList {
     const { by, term } = this.searchForm().value();
     const value = term.trim();
     this.statusMessage.set('');
-    await this.router.navigate(['/categories'], {
+    await this.router.navigate([LINKS.categories], {
       queryParams: value ? { [by]: value } : {},
     });
   }

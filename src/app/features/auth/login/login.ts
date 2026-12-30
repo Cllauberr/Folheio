@@ -5,6 +5,7 @@ import { firstValueFrom } from 'rxjs';
 import { getApiErrorMessage } from '@core/api/api-error';
 import { Auth } from '@core/auth/auth';
 import { Credentials } from '@core/auth/session';
+import { LINKS } from '@core/routing/app-paths';
 import { FieldErrors } from '@shared/ui/field-errors';
 
 @Component({
@@ -34,7 +35,7 @@ export class Login {
     this.errorMessage.set('');
     try {
       await firstValueFrom(this.auth.login(this.loginForm().value()));
-      await this.router.navigateByUrl(this.returnUrl() ?? '/');
+      await this.router.navigateByUrl(this.returnUrl() ?? LINKS.home);
     } catch (error) {
       this.errorMessage.set(getApiErrorMessage(error));
     }

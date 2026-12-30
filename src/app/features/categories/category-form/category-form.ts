@@ -3,6 +3,7 @@ import { form, FormField, FormRoot, maxLength, validate } from '@angular/forms/s
 import { Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { getApiErrorMessage } from '@core/api/api-error';
+import { LINKS } from '@core/routing/app-paths';
 import { parseId } from '@core/routing/parse-id';
 import { ErrorAlert } from '@shared/ui/error-alert';
 import { FieldErrors } from '@shared/ui/field-errors';
@@ -21,6 +22,7 @@ export class CategoryForm {
 
   readonly id = input<number | undefined, string | undefined>(undefined, { transform: parseId });
 
+  protected readonly links = LINKS;
   protected readonly heading = computed(() =>
     this.id() === undefined ? 'Nova categoria' : 'Editar categoria',
   );
@@ -50,7 +52,7 @@ export class CategoryForm {
       await firstValueFrom(
         id === undefined ? this.api.create(category) : this.api.update(id, category),
       );
-      await this.router.navigate(['/categories']);
+      await this.router.navigateByUrl(LINKS.categories);
     } catch (error) {
       this.errorMessage.set(getApiErrorMessage(error));
     }

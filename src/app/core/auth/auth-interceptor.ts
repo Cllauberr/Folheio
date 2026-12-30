@@ -3,6 +3,7 @@ import { inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { catchError, throwError } from 'rxjs';
 import { API_BASE_URL } from '@core/api/api-base-url';
+import { LINKS } from '@core/routing/app-paths';
 import { Auth } from './auth';
 import { SKIP_AUTH } from './skip-auth';
 
@@ -21,8 +22,8 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
     catchError((error: unknown) => {
       if (error instanceof HttpErrorResponse && error.status === 401) {
         auth.logout();
-        if (!router.url.startsWith('/login')) {
-          void router.navigate(['/login'], { queryParams: { returnUrl: router.url } });
+        if (!router.url.startsWith(LINKS.login)) {
+          void router.navigate([LINKS.login], { queryParams: { returnUrl: router.url } });
         }
       }
       return throwError(() => error);

@@ -52,7 +52,7 @@
           <tr>
             <td>{{ book.id }}</td>
             <td>
-              <a [routerLink]="['/books', book.id]">{{ book.name }}</a>
+              <a [routerLink]="links.book(book.id)">{{ book.name }}</a>
             </td>
             <td>{{ book.unitOfBook }}</td>
             <td>{{ book.category.name }}</td>

@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { LINKS } from '@core/routing/app-paths';
 
 @Component({
   selector: 'app-not-found',
@@ -7,7 +8,9 @@ import { RouterLink } from '@angular/router';
   template: `
     <h1 class="h3">Página não encontrada</h1>
     <p>O endereço acessado não existe.</p>
-    <a class="btn btn-primary" routerLink="/">Voltar ao início</a>
+    <a class="btn btn-primary" [routerLink]="links.home">Voltar ao início</a>
   `,
 })
-export class NotFound {}
+export class NotFound {
+  protected readonly links = LINKS;
+}

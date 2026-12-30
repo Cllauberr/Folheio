@@ -1,6 +1,6 @@
 <div class="d-flex justify-content-between align-items-center mb-3">
   <h1 class="h3 mb-0">Categorias</h1>
-  <a class="btn btn-primary" routerLink="/categories/new">Nova categoria</a>
+  <a class="btn btn-primary" [routerLink]="links.categoryNew">Nova categoria</a>
 </div>
 
 <form class="mb-3" role="search" [formRoot]="searchForm">
@@ -24,7 +24,7 @@
   </div>
   <app-field-errors id="search-errors" [field]="searchForm.term" />
   @if (hasFilter()) {
-    <a class="d-inline-block mt-2" routerLink="/categories">Limpar busca</a>
+    <a class="d-inline-block mt-2" [routerLink]="links.categories">Limpar busca</a>
   }
 </form>
 
@@ -52,7 +52,7 @@
             <td class="text-end text-nowrap">
               <a
                 class="btn btn-outline-primary btn-sm me-2"
-                [routerLink]="['/categories', category.id, 'edit']"
+                [routerLink]="links.categoryEdit(category.id)"
                 [attr.aria-label]="'Editar ' + category.name"
               >
                 Editar

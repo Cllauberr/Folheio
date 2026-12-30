@@ -22,4 +22,4 @@
   <app-error-alert [error]="book.error()" (retry)="book.reload()" />
 }
 
-<a routerLink="/books">Voltar para livros</a>
+<a [routerLink]="links.books">Voltar para livros</a>

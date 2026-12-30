@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { Auth } from '@core/auth/auth';
+import { LINKS } from '@core/routing/app-paths';
 
 @Component({
   selector: 'app-shell',
@@ -11,10 +12,11 @@ export class Shell {
   private readonly auth = inject(Auth);
   private readonly router = inject(Router);
 
+  protected readonly links = LINKS;
   protected readonly userLogin = this.auth.userLogin;
 
   protected logout(): void {
     this.auth.logout();
-    void this.router.navigate(['/login']);
+    void this.router.navigateByUrl(LINKS.login);
   }
 }

@@ -1,10 +1,11 @@
 import { Routes } from '@angular/router';
 import { authGuard, guestGuard } from '@core/auth/auth-guards';
 import { Shell } from '@core/layout/shell';
+import { SEGMENTS } from '@core/routing/app-paths';
 
 export const routes: Routes = [
   {
-    path: 'login',
+    path: SEGMENTS.login,
     title: 'Entrar',
     canActivate: [guestGuard],
     loadComponent: () => import('./features/auth/login/login').then((m) => m.Login),
@@ -14,14 +15,14 @@ export const routes: Routes = [
     component: Shell,
     canActivate: [authGuard],
     children: [
-      { path: '', pathMatch: 'full', redirectTo: 'categories' },
+      { path: '', pathMatch: 'full', redirectTo: SEGMENTS.categories },
       {
-        path: 'categories',
+        path: SEGMENTS.categories,
         loadChildren: () =>
           import('./features/categories/categories.routes').then((m) => m.categoriesRoutes),
       },
       {
-        path: 'books',
+        path: SEGMENTS.books,
         loadChildren: () => import('./features/books/books.routes').then((m) => m.booksRoutes),
       },
       {
