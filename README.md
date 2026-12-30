@@ -13,9 +13,6 @@ praticar os recursos do Angular 22:
 
 Minhas anotações sobre cada um estão em [docs/angular.md](docs/angular.md).
 
-Funciona com a [ApiRest-BookCatalog](https://github.com/Cllauberr/ApiRest-BookCatalog) ou
-sem backend, com uma API simulada no navegador.
-
 ## Como executar
 
 É preciso ter o Node.js 24 (24.15 ou superior).
