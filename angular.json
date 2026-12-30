@@ -11,7 +11,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "book-catalog-ui": {
+    "folheio": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -60,7 +60,7 @@
               "sourceMap": true
             },
             "mock": {
-              "outputPath": "dist/book-catalog-ui-mock",
+              "outputPath": "dist/folheio-mock",
               "fileReplacements": [
                 {
                   "replace": "src/app/api-interceptors.ts",
@@ -75,13 +75,13 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "book-catalog-ui:build:production"
+              "buildTarget": "folheio:build:production"
             },
             "development": {
-              "buildTarget": "book-catalog-ui:build:development"
+              "buildTarget": "folheio:build:development"
             },
             "mock": {
-              "buildTarget": "book-catalog-ui:build:development,mock"
+              "buildTarget": "folheio:build:development,mock"
             }
           },
           "defaultConfiguration": "development",

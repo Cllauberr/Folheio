@@ -1,8 +1,7 @@
 import { inject, Service } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { RouterStateSnapshot, TitleStrategy } from '@angular/router';
-
-const APP_NAME = 'Catálogo de Livros';
+import { APP_NAME } from '@core/app-name';
 
 @Service()
 export class AppTitleStrategy extends TitleStrategy {

@@ -3,7 +3,7 @@ import { Book } from '../features/books/book';
 import { Category, CategoryInput } from '../features/categories/category';
 import { INITIAL_DATA, MockData, StoredBook } from './mock-data';
 
-const STORAGE_KEY = 'book-catalog.mock-data';
+const STORAGE_KEY = 'folheio.mock-data';
 
 /** Dados da API simulada, mantidos no navegador. */
 @Service()

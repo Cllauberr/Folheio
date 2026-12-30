@@ -60,7 +60,7 @@ describe('Autenticação', () => {
   });
 
   it('ignora uma sessão armazenada corrompida', () => {
-    sessionStorage.setItem('book-catalog.session', '{invalido');
+    sessionStorage.setItem('folheio.session', '{invalido');
     expect(TestBed.inject(Auth).isAuthenticated()).toBe(false);
   });
 

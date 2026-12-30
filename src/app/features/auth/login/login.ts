@@ -3,6 +3,7 @@ import { form, FormField, FormRoot, maxLength, required } from '@angular/forms/s
 import { Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { getApiErrorMessage } from '@core/api/api-error';
+import { APP_NAME } from '@core/app-name';
 import { Auth } from '@core/auth/auth';
 import { Credentials } from '@core/auth/session';
 import { LINKS } from '@core/routing/app-paths';
@@ -19,6 +20,7 @@ export class Login {
 
   readonly returnUrl = input<string>();
 
+  protected readonly appName = APP_NAME;
   protected readonly errorMessage = signal('');
   protected readonly loginForm = form(
     signal<Credentials>({ login: '', password: '' }),

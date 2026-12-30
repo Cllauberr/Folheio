@@ -5,7 +5,7 @@ import { API_BASE_URL } from '@core/api/api-base-url';
 import { SKIP_AUTH } from './skip-auth';
 import { Credentials, isSession, LoginResponse, Session } from './session';
 
-const STORAGE_KEY = 'book-catalog.session';
+const STORAGE_KEY = 'folheio.session';
 
 @Service()
 export class Auth {
