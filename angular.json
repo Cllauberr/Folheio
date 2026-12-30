@@ -58,6 +58,15 @@
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true
+            },
+            "mock": {
+              "outputPath": "dist/book-catalog-ui-mock",
+              "fileReplacements": [
+                {
+                  "replace": "src/app/api-interceptors.ts",
+                  "with": "src/app/api-interceptors.mock.ts"
+                }
+              ]
             }
           },
           "defaultConfiguration": "production"
@@ -70,6 +79,9 @@
             },
             "development": {
               "buildTarget": "book-catalog-ui:build:development"
+            },
+            "mock": {
+              "buildTarget": "book-catalog-ui:build:development,mock"
             }
           },
           "defaultConfiguration": "development",

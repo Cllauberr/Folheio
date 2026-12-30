@@ -15,6 +15,19 @@ npm start
 A aplicação abre em `http://localhost:4200`. As chamadas a `/api` são encaminhadas
 para o backend; para usar outro endereço, altere `proxy.conf.json`.
 
+### Sem a API
+
+```bash
+npm run start:mock
+```
+
+Entre com o login `demo` e a senha `demo`. Uma API simulada responde no próprio
+navegador, com livros e categorias de exemplo. As alterações ficam no `localStorage`;
+para voltar aos dados iniciais, apague a chave `book-catalog.mock-data`.
+
+O login simulado serve só para demonstração. A API simulada não entra no
+`npm run build`; para gerar uma versão com ela, use `npm run build:mock`.
+
 Outros comandos: `npm test`, `npm run lint`, `npm run format` e `npm run build`.
 
 ## Estrutura
@@ -22,6 +35,7 @@ Outros comandos: `npm test`, `npm run lint`, `npm run format` e `npm run build`.
 ```
 src/app/
 ├── core/        API, autenticação, layout e rotas
+├── mock-api/    API simulada, usada só no modo sem API
 ├── shared/      componentes e busca reutilizáveis
 └── features/    auth, books e categories
 ```
