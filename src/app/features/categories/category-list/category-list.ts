@@ -1,63 +1,46 @@
-import { Component, computed, inject, input, linkedSignal, signal } from '@angular/core';
-import { form, FormField, FormRoot, validate } from '@angular/forms/signals';
+import { Component, computed, inject, input, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { getApiErrorMessage, isNotFound } from '@core/api/api-error';
+import { getApiErrorMessage } from '@core/api/api-error';
 import { LINKS } from '@core/routing/app-paths';
-import { parseId } from '@core/routing/parse-id';
+import { search } from '@shared/search/search';
 import { ConfirmDialog } from '@shared/ui/confirm-dialog';
 import { ErrorAlert } from '@shared/ui/error-alert';
-import { FieldErrors } from '@shared/ui/field-errors';
 import { Loading } from '@shared/ui/loading';
 import { Category } from '../category';
 import { CategoryApi } from '../category-api';
 
-interface CategorySearch {
-  by: 'name' | 'id';
-  term: string;
-}
-
 @Component({
   selector: 'app-category-list',
-  imports: [ConfirmDialog, ErrorAlert, FieldErrors, FormField, FormRoot, Loading, RouterLink],
+  imports: [ConfirmDialog, ErrorAlert, Loading, RouterLink],
   templateUrl: './category-list.html',
 })
 export class CategoryList {
   private readonly api = inject(CategoryApi);
   private readonly router = inject(Router);
 
-  readonly name = input<string>();
-  readonly id = input<number | undefined, string | undefined>(undefined, { transform: parseId });
+  readonly q = input<string>();
 
   protected readonly links = LINKS;
-  protected readonly categories = this.api.listResource(() => ({
-    id: this.id(),
-    name: this.name(),
-  }));
-  protected readonly notFound = computed(() => isNotFound(this.categories.error()));
-  protected readonly hasFilter = computed(() => !!this.name() || this.id() !== undefined);
-
-  protected readonly searchForm = form(
-    linkedSignal<CategorySearch>(() => {
-      const id = this.id();
-      return id === undefined
-        ? { by: 'name', term: this.name() ?? '' }
-        : { by: 'id', term: String(id) };
-    }),
-    (path) => {
-      validate(path.term, ({ value, valueOf }) =>
-        valueOf(path.by) === 'id' && value().trim() && parseId(value()) === undefined
-          ? { kind: 'id', message: 'Informe um ID numérico válido.' }
-          : undefined,
-      );
-    },
-    { submission: { action: () => this.search() } },
+  protected readonly categories = this.api.listResource();
+  protected readonly results = computed(() =>
+    this.categories.hasValue()
+      ? search(this.categories.value(), this.q() ?? '', ({ id, name }) => `${id} ${name}`)
+      : [],
   );
 
   protected readonly categoryToDelete = signal<Category | undefined>(undefined);
   protected readonly deleting = signal(false);
   protected readonly deleteError = signal('');
   protected readonly statusMessage = signal('');
+
+  protected async search(term: string): Promise<void> {
+    this.statusMessage.set('');
+    await this.router.navigate([LINKS.categories], {
+      queryParams: { q: term || null },
+      replaceUrl: true,
+    });
+  }
 
   protected askToDelete(category: Category): void {
     this.deleteError.set('');
@@ -78,14 +61,5 @@ export class CategoryList {
     } finally {
       this.deleting.set(false);
     }
-  }
-
-  private async search(): Promise<void> {
-    const { by, term } = this.searchForm().value();
-    const value = term.trim();
-    this.statusMessage.set('');
-    await this.router.navigate([LINKS.categories], {
-      queryParams: value ? { [by]: value } : {},
-    });
   }
 }

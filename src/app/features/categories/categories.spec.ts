@@ -60,19 +60,22 @@ describe('Categorias', () => {
     expect(page().querySelector('tbody')?.textContent).toContain('Livros');
   });
 
-  it('busca por nome, codificando a URL', async () => {
-    await harness.navigateByUrl('/categories?name=a%2Fb');
-    await respond('/api/category/search/a%2Fb', []);
-    expect(page().textContent).toContain('Nenhuma categoria encontrada.');
-  });
+  it('busca por nome ou ID enquanto digita e guarda a busca na URL', async () => {
+    await harness.navigateByUrl('/categories');
+    await respond('/api/category', [
+      { id: 100, name: 'Livros' },
+      { id: 7, name: 'Ficção' },
+    ]);
 
-  it('busca por ID e trata 404 como lista vazia', async () => {
-    await harness.navigateByUrl('/categories?id=100');
-    await respond('/api/category/100', { id: 100, name: 'Livros' });
+    type('input[type=search]', 'ficcao');
+    await vi.waitFor(() => expect(TestBed.inject(Router).url).toBe('/categories?q=ficcao'));
+    await harness.fixture.whenStable();
+    expect(page().querySelector('tbody')?.textContent).toContain('Ficção');
     expect(page().querySelectorAll('tbody tr')).toHaveLength(1);
 
-    await harness.navigateByUrl('/categories?id=9');
-    await respond('/api/category/9', { detail: 'x' }, 404);
+    await harness.navigateByUrl('/categories?q=100');
+    expect(page().querySelector('tbody')?.textContent).toContain('Livros');
+    await harness.navigateByUrl('/categories?q=xyz');
     expect(page().textContent).toContain('Nenhuma categoria encontrada.');
   });
 
