@@ -1,11 +1,26 @@
-# Catálogo de Livros
+# Folheio
 
-Interface em Angular 22 para a [ApiRest-BookCatalog](https://github.com/Cllauberr/ApiRest-BookCatalog):
-cadastro de categorias e consulta de livros.
+> **Projeto de estudo de Angular.**
+
+Catálogo de livros com login, cadastro de categorias e consulta de livros, criado para
+praticar os recursos do Angular 22:
+
+- signals e Signal Forms
+- carregamento de dados com `httpResource`
+- rotas protegidas e carregadas sob demanda
+- interceptors HTTP para autenticação e simulação da API
+- testes com Vitest
+
+Funciona com a [ApiRest-BookCatalog](https://github.com/Cllauberr/ApiRest-BookCatalog) ou
+sem backend, com uma API simulada no navegador.
 
 ## Como executar
 
-É preciso ter o Node.js 24 (24.15 ou superior) e a API rodando em `http://localhost:5000`.
+É preciso ter o Node.js 24 (24.15 ou superior).
+
+### Com a API
+
+Com a API rodando em `http://localhost:5000`:
 
 ```bash
 npm install
@@ -18,6 +33,7 @@ para o backend; para usar outro endereço, altere `proxy.conf.json`.
 ### Sem a API
 
 ```bash
+npm install
 npm run start:mock
 ```
 
@@ -28,7 +44,9 @@ para voltar aos dados iniciais, apague a chave `folheio.mock-data`.
 O login simulado serve só para demonstração. A API simulada não entra no
 `npm run build`; para gerar uma versão com ela, use `npm run build:mock`.
 
-Outros comandos: `npm test`, `npm run lint`, `npm run format` e `npm run build`.
+### Outros comandos
+
+`npm test`, `npm run lint`, `npm run format` e `npm run build`.
 
 ## Estrutura
 
