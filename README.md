@@ -22,7 +22,7 @@ Outros comandos: `npm test`, `npm run lint`, `npm run format` e `npm run build`.
 ```
 src/app/
 ├── core/        API, autenticação, layout e rotas
-├── shared/      componentes reutilizáveis
+├── shared/      componentes e busca reutilizáveis
 └── features/    auth, books e categories
 ```
 
