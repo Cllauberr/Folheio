@@ -1,7 +1,7 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { provideRouter, withComponentInputBinding } from '@angular/router';
+import { provideRouter, Router, withComponentInputBinding } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { booksRoutes } from './books.routes';
 
@@ -49,6 +49,25 @@ describe('Livros', () => {
     await harness.navigateByUrl('/books?genre=invalido');
     await respond('/api/product', []);
     expect(harness.routeNativeElement!.textContent).toContain('Nenhum livro encontrado.');
+  });
+
+  it('combina a busca com o gênero e mantém ambos na URL', async () => {
+    await harness.navigateByUrl('/books?genre=romance');
+    await respond('/api/product/by-type/romance', [
+      book,
+      { ...book, id: 101, name: 'Dom Casmurro' },
+    ]);
+
+    const page = harness.routeNativeElement!;
+    const field = page.querySelector<HTMLInputElement>('input[type=search]')!;
+    field.value = 'casmuro';
+    field.dispatchEvent(new Event('input'));
+    await vi.waitFor(() =>
+      expect(TestBed.inject(Router).url).toBe('/books?genre=romance&q=casmuro'),
+    );
+    await harness.fixture.whenStable();
+    expect(page.querySelectorAll('tbody tr')).toHaveLength(1);
+    expect(page.querySelector('tbody')?.textContent).toContain('Dom Casmurro');
   });
 
   it('mostra os detalhes e informa quando o livro não existe', async () => {

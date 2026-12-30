@@ -19,23 +19,21 @@
     </select>
   </div>
 
-  <form class="col-md-6" role="search" [formRoot]="idForm">
-    <label class="form-label" for="book-id">Buscar por ID</label>
-    <div class="input-group">
-      <input
-        id="book-id"
-        class="form-control"
-        inputmode="numeric"
-        aria-describedby="book-id-errors"
-        [formField]="idForm.id"
-      />
-      <button type="submit" class="btn btn-outline-secondary">Pesquisar</button>
-    </div>
-    <app-field-errors id="book-id-errors" [field]="idForm.id" />
-  </form>
+  <div class="col-md-6">
+    <label class="form-label" for="book-search">Buscar</label>
+    <input
+      #searchInput
+      id="book-search"
+      type="search"
+      class="form-control"
+      placeholder="Nome, gênero, categoria ou ID"
+      [value]="q() ?? ''"
+      (input)="search(searchInput.value)"
+    />
+  </div>
 </div>
 
-@if (books.hasValue() && books.value().length) {
+@if (results().length) {
   <div class="table-responsive">
     <table class="table table-hover align-middle">
       <thead>
@@ -48,7 +46,7 @@
         </tr>
       </thead>
       <tbody>
-        @for (book of books.value(); track book.id) {
+        @for (book of results(); track book.id) {
           <tr>
             <td>{{ book.id }}</td>
             <td>
